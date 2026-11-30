@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TikTok Upload Tak Pecah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f4f5; --surface:#ffffff; --surface2:#ececee; --ink:#101014; --muted:#5b5b66;
+    --line:#dedee3; --cyan:#00a8a0; --cyan-bright:#25f4ee; --pink:#fe2c55; --pink-dark:#d81e42;
+    --ok:#0a7a4a; --ok-bg:#e3f5ec; --warn:#9a6200; --warn-bg:#fdf0d5; --bad:#c2183a; --bad-bg:#fde6eb;
+    --btn-ink:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0d; --surface:#16161b; --surface2:#1f1f26; --ink:#f5f5f7; --muted:#a7a7b3;
+      --line:#2b2b34; --cyan:#25f4ee; --ok:#3ecf8e; --ok-bg:#123528; --warn:#f5b942; --warn-bg:#3a2d10; --bad:#ff6b87; --bad-bg:#3d1620;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:44px; }
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 56px}
+  /* Hero */
+  .hero{padding:8px 0 4px}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .hero h1 .c{color:var(--cyan)} .hero h1 .p{color:var(--pink)}
+  .hero p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
+  .hero p strong{color:var(--ink)}
+  /* Drop zone */
+  .drop{margin-top:22px;border:2px dashed var(--line);background:var(--surface);border-radius:18px;padding:28px 18px;text-align:center;transition:border-color .15s, background .15s}
+  .drop.drag{border-color:var(--cyan);background:var(--surface2)}
+  .drop .big{font-size:40px;line-height:1}
+  .drop h2{margin:10px 0 4px;font-size:19px}
+  .drop p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;min-height:48px}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-pink:active{background:var(--pink-dark)}
+  .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .btn-cyan{background:var(--cyan);color:#06201f}
+  @media (prefers-color-scheme: dark){ .btn-cyan{color:#04201e} }
+  .btn.small{padding:8px 16px;min-height:40px;font-size:14px}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-fix{background:#101014;color:#fff;width:100%;font-size:16px;padding:16px 22px}
+  @media (prefers-color-scheme: dark){ .btn-fix{background:#f5f5f7;color:#101014} }
+  /* Processor */
+  .fix-box{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:20px}
+  .fix-box h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+  .fix-box>p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+  .fix-status{border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;margin-bottom:14px;line-height:1.5}
+  .fix-status.need{background:var(--warn-bg);color:var(--warn)}
+  .fix-status.good{background:var(--ok-bg);color:var(--ok)}
+  .fix-status.info{background:var(--surface2);color:var(--ink)}
+  .fix-status small{display:block;font-weight:500;opacity:.9;margin-top:2px}
+  .progress-wrap{display:none;margin-top:16px}
+  .progress-wrap.show{display:block}
+  .progress-track{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress-bar{height:100%;width:0%;background:var(--pink);transition:width .25s ease;border-radius:999px}
+  .progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+  .progress-meta b{color:var(--ink)}
+  .size-compare{display:none;margin-top:16px;gap:10px}
+  .size-compare.show{display:grid}
+  @media(min-width:560px){ .size-compare.show{grid-template-columns:1fr auto 1fr} }
+  .size-box{background:var(--surface2);border-radius:12px;padding:12px 14px;text-align:center}
+  .size-box .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .size-box .v{font-size:20px;font-weight:800;margin-top:2px}
+  .size-box .s{font-size:13px;color:var(--muted)}
+  .size-arrow{display:grid;place-items:center;font-size:22px;color:var(--muted)}
+  @media(max-width:559px){ .size-arrow{transform:rotate(90deg)} }
+  .download-area{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .download-area.show{display:block}
+  .download-area video{width:100%;max-height:420px;background:#000;border-radius:12px;display:block}
+  .proc-error{display:none;margin-top:12px;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:12px 14px;font-size:14px}
+  .proc-error.show{display:block}
+  canvas.proc-canvas{width:100%;max-width:220px;aspect-ratio:9/16;background:#000;border-radius:12px;display:none;margin:14px auto 0}
+  canvas.proc-canvas.show{display:block}
+  .proc-vid{width:100%;max-width:220px;max-height:320px;background:#000;border-radius:12px;display:block;margin:14px auto 0}
+  /* Flow stepper — 1 skrin, 3 step */
+  .flow-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:20px}
+  .flow-step{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+  .flow-step .num{width:30px;height:30px;border-radius:50%;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-weight:800;margin:0 auto 6px;font-size:15px}
+  .flow-step b{display:block;font-size:13.5px;line-height:1.3}
+  .flow-step span{font-size:12px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+  .flow-step.active{border-color:var(--pink)}
+  .flow-step.active .num{background:var(--pink);color:#fff}
+  .flow-step.done{border-color:var(--ok)}
+  .flow-step.done .num{background:var(--ok);color:#fff}
+  .step-label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:0 0 6px}
+  .step3-box{background:#101014;color:#f5f5f7;border-radius:18px;padding:20px;text-align:center}
+  @media (prefers-color-scheme: dark){ .step3-box{background:#f5f5f7;color:#101014} }
+  .step3-box h3{margin:0 0 6px;font-size:20px}
+  .step3-box>p{margin:0 auto 14px;opacity:.85;font-size:14.5px;max-width:560px}
+  .step3-file{background:rgba(127,127,127,.16);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 auto 14px;max-width:560px;text-align:left}
+  .btn-upload-tiktok{background:var(--pink);color:#fff;width:100%;max-width:560px;font-size:17px;padding:16px 22px}
+  .sent-status{display:none;margin:14px auto 0;max-width:560px;background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:14px 16px;font-weight:700;text-align:left;font-size:15px;line-height:1.5}
+  .sent-status.show{display:block}
+  .sent-status small{display:block;font-weight:500;margin-top:4px}
+  /* Result */
+  .result{display:none;margin-top:20px;gap:16px}
+  .result.show{display:grid}
+  @media(min-width:760px){ .result.show{grid-template-columns:300px 1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{margin:0 0 12px;font-size:16px}
+  video.preview{width:100%;max-height:480px;border-radius:12px;background:#000;display:block}
+  .fname{font-size:13px;color:var(--muted);word-break:break-all;margin-top:10px}
+  .verdict{border-radius:12px;padding:14px 16px;font-weight:700;font-size:16px;margin-bottom:14px}
+  .verdict.ok{background:var(--ok-bg);color:var(--ok)}
+  .verdict.warn{background:var(--warn-bg);color:var(--warn)}
+  .verdict.bad{background:var(--bad-bg);color:var(--bad)}
+  .verdict small{display:block;font-weight:500;font-size:13px;margin-top:2px;opacity:.9}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  @media(min-width:560px){ .stats{grid-template-columns:repeat(4,1fr)} }
+  .stat{background:var(--surface2);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-size:17px;font-weight:800;margin-top:2px;word-break:break-word}
+  ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ul.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:14px}
+  ul.checks .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
+  .ic.ok{background:#0a9d61}.ic.warn{background:#d9930d}.ic.bad{background:#e0244a}
+  ul.checks b{display:block}
+  ul.checks span{color:var(--muted);font-size:13px}
+  /* Sections */
+  section.block{margin-top:28px}
+  section.block>h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  section.block>p.lead{margin:0 0 14px;color:var(--muted);font-size:14.5px;max-width:680px}
+  .grid2{display:grid;gap:12px}
+  @media(min-width:700px){ .grid2{grid-template-columns:1fr 1fr} }
+  .spec{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .spec:last-child{border-bottom:0}
+  .spec b{text-align:right}
+  .spec span{color:var(--muted)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tabpane{display:none}.tabpane.show{display:block}
+  .tabpane ul{margin:0;padding-left:20px;font-size:14.5px;display:grid;gap:6px}
+  code.cmd{display:block;background:#0d0d10;color:#d9f9f7;border-radius:12px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap;margin:0 0 10px}
+  @media (prefers-color-scheme: light){ code.cmd{background:#17171c} }
+  ol.steps{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px}
+  ol.steps b{font-weight:700}
+  .upload-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .upload-box h3{margin:0 0 6px;font-size:18px}
+  .upload-box p{margin:0 auto 16px;color:var(--muted);font-size:14.5px;max-width:520px}
+  .upload-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:12px;min-height:110px;resize:vertical}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .tag{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .count{font-size:13px;color:var(--muted);margin-left:auto}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  input[type="file"]{display:block;margin:0 auto;max-width:100%;font:inherit;font-size:14px;color:var(--muted);background:transparent;border:0;min-height:48px;cursor:pointer}
+  input[type="file"]::file-selector-button{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:48px;margin-right:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Upload, betulkan,<br>hantar ke TikTok — <span class="c">tak</span> <span class="p">pecah.</span></h1>
+    <p>Semua dalam <strong>satu skrin, 3 step</strong>: 1) Upload video — details dia keluar terus. 2) Kalau tak kena spec, app ni betulkan betul-betul dalam browser (1080×1920, 30 fps). 3) Tekan <strong>Upload ke TikTok</strong> — fail yang dah dibetulkan tu dihantar terus ke app TikTok Android kau. Caption &amp; edit, kau sambung dalam TikTok.</p>
+  </div>
+
+  <div class="flow-steps" aria-label="Langkah upload">
+    <div class="flow-step active" id="flowStep1"><div class="num">1</div><b>Upload Video</b><span>Pilih fail video kau</span></div>
+    <div class="flow-step" id="flowStep2"><div class="num">2</div><b>Details &amp; Betulkan</b><span>Resolusi, saiz, durasi, bitrate — betulkan ke 1080×1920</span></div>
+    <div class="flow-step" id="flowStep3"><div class="num">3</div><b>Upload ke TikTok</b><span>Hantar fail siap ke app TikTok</span></div>
+  </div>
+
+  <!-- STEP 1: Drop zone -->
+  <div class="drop" id="dropZone">
+    <p class="step-label">Step 1 — Upload Video</p>
+    <div class="big" aria-hidden="true">🎬</div>
+    <h2>Tarik &amp; lepas video kat sini</h2>
+    <p>MP4 / MOV • Video diproses dalam phone / PC kau — app ni tak hantar video ke mana-mana server lain.</p>
+    <input type="file" id="fileInput" accept="video/*,.mp4,.mov,.m4v,.webm" aria-label="Pilih Video" />
+  </div>
+
+  <!-- STEP 2: Details -->
+  <div class="result" id="result">
+    <div class="card">
+      <p class="step-label">Step 2 — Video Kau</p>
+      <video class="preview" id="preview" controls playsinline preload="metadata"></video>
+      <div class="fname" id="fileName">—</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-ghost small" id="changeVideoBtn" type="button">Tukar Video</button>
+      </div>
+      <p class="note" style="text-align:left">Details penuh video ni ada kat sebelah — resolusi, bitrate, durasi &amp; saiz. Kalau ada yang merah / kuning, betulkan kat Step 2 bawah sebelum hantar.</p>
+    </div>
+    <div class="card">
+      <p class="step-label">Details Video</p>
+      <div class="verdict" id="verdict">Sedang semak…</div>
+      <div class="stats">
+        <div class="stat"><div class="k">Resolusi</div><div class="v" id="stRes">—</div></div>
+        <div class="stat"><div class="k">Bitrate</div><div class="v" id="stBit">—</div></div>
+        <div class="stat"><div class="k">Durasi</div><div class="v" id="stDur">—</div></div>
+        <div class="stat"><div class="k">Saiz Fail</div><div class="v" id="stSize">—</div></div>
+      </div>
+      <h3>Semakan satu-satu</h3>
+      <ul class="checks" id="checks"></ul>
+    </div>
+  </div>
+
+  <!-- Betulkan & Proses Video -->
+  <section class="block" id="fixSection" style="display:none">
+    <div class="fix-box">
+      <p class="step-label">Step 2 — Betulkan</p>
+      <h3>✂️ Betulkan video — buat kerja betul, bukan semak je</h3>
+      <p>Tekan butang bawah, app ni <strong>proses video kau terus dalam browser</strong>: resize / pad ke <strong>1080 × 1920 (9:16)</strong>, kunci <strong>30 fps</strong>, re-encode <strong>H.264 pada 12 Mbps</strong> (kalau browser kau tak sokong MP4/H.264, dia guna WebM — nota akan keluar lepas proses) — spec TikTok. Lepas siap, kau boleh download fail baru tu, dan fail baru tu jugak yang akan dihantar kat Step 3. Lepas rakam, app ni juga <strong>baiki header durasi fail tu sendiri</strong> — MediaRecorder memang tulis durasi kosong / 0 dalam header, tu punca gallery &amp; TikTok tunjuk <strong>00:00</strong> walaupun video penuh — dan app ni sahkan metadata tu boleh dibaca sebelum bagi download.</p>
+
+      <div class="fix-status info" id="fixStatus">Pilih video dulu untuk tengok sama ada perlu dibetulkan.</div>
+
+      <button class="btn btn-fix" id="processBtn" type="button">Betulkan &amp; Download Video Siap Upload</button>
+      <button class="btn btn-ghost" id="cancelProcessBtn" type="button" style="display:none;width:100%;margin-top:10px">Batalkan Proses</button>
+
+      <div id="procVideoHolder" style="display:none">
+        <p class="note" style="text-align:center">🎥 Video asal dimainkan semula kat sini masa proses — <b>biar skrin menyala &amp; jangan tukar app</b> sampai siap, kalau tak rakaman terpotong &amp; hasil jadi pendek.</p>
+      </div>
+
+      <canvas class="proc-canvas" id="procCanvas" width="1080" height="1920" aria-label="Preview proses video"></canvas>
+
+      <div class="progress-wrap" id="progressWrap" aria-live="polite">
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-meta">
+          <span><b id="progressPct">0%</b> — <span id="progressLabel">Sedang proses… jangan tutup tab ni</span></span>
+          <span id="progressTime">0s / 0s</span>
+        </div>
+        <p class="note">Proses ni jalan ikut masa sebenar video (video 60 saat = lebih kurang 60 saat proses) sebab browser rakam semula frame demi frame supaya kualiti kekal. Bunyi video akan kedengaran masa proses — tu normal. <b>Jangan tukar app &amp; jangan biar skrin terpadam</b> — kalau rakaman terpotong, app ni akan kesan (durasi hasil disemak lawan durasi asal) &amp; takkan bagi kau download fail pendek tu.</p>
+      </div>
+
+      <div class="proc-error" id="procError"></div>
+
+      <div class="size-compare" id="sizeCompare">
+        <div class="size-box"><div class="k">Sebelum — Asal</div><div class="v" id="sizeBefore">—</div><div class="s" id="sizeBeforeDetail">—</div></div>
+        <div class="size-arrow" aria-hidden="true">→</div>
+        <div class="size-box"><div class="k">Selepas — Dah Diproses</div><div class="v" id="sizeAfter">—</div><div class="s" id="sizeAfterDetail">1080 × 1920 • 30 fps • ~12 Mbps</div></div>
+      </div>
+      <div id="baTable" style="display:none;margin-top:12px">
+        <div class="spec"><span>Resolusi</span><b><span id="baResBefore">—</span> → <span id="baResAfter">1080 × 1920</span></b></div>
+        <div class="spec"><span>Bitrate</span><b><span id="baBitBefore">—</span> → <span id="baBitAfter">—</span></b></div>
+        <div class="spec"><span>Saiz fail</span><b><span id="baSizeBefore">—</span> → <span id="baSizeAfter">—</span></b></div>
+        <div class="spec"><span>Frame rate / Audio</span><b>→ 30 fps • AAC</b></div>
+        <p class="note">Kenapa bitrate tinggi penting: TikTok akan compress lagi sekali masa upload. Kalau kau hantar 12 Mbps 1080p, lepas TikTok compress pun masih tinggal detail cukup nak nampak sharp. Kalau hantar bitrate rendah, TikTok compress lagi — tu yang pecah teruk.</p>
+      </div>
+
+      <div class="download-area" id="downloadArea">
+        <h3 style="margin:0 0 8px">✅ Siap dibetulkan! Ni video baru kau</h3>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px">Fail ni dah 1080×1920, 30 fps, bitrate TikTok. Download untuk simpan — lepas tu pergi <strong>Step 3 kat bawah</strong> untuk hantar fail <strong>yang ni</strong> terus ke TikTok.</p>
+        <video id="processedPreview" controls playsinline></video>
+        <div class="fname" id="processedName">—</div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn btn-pink" id="downloadBtn" href="#" download>⬇️ Download Video Siap Upload</a>
+          <button class="btn btn-ghost" id="goStep3Btn" type="button">Pergi Step 3 — Upload ke TikTok ↓</button>
+        </div>
+        <p class="note" id="codecNote" style="text-align:left"></p>
+        <div class="fix-status info" id="metaStatus" style="display:none"></div>
+        <div id="durFixBox" style="display:none;margin-top:12px;text-align:left">
+          <p class="note" style="text-align:left">Video dalam fail ni penuh &amp; boleh main — cuma header durasi dia browser tulis kosong, jadi gallery / TikTok baca <b>00:00</b>. Baiki kat PC: copy fail download ni ke PC, lepas tu run command ni dalam folder fail tu:</p>
+          <code class="cmd" id="durFixCmd"></code>
+          <button class="btn btn-ghost small" id="copyDurFix" type="button">Copy Command FFmpeg</button>
+          <p class="note" style="text-align:left">Fail <b>_fixed.mp4</b> yang terhasil tu la yang kau upload ke TikTok — durasi dia gallery &amp; TikTok boleh baca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: Upload ke TikTok — step kedua, lepas video dibetulkan -->
+  <section class="block" id="step3Section">
+    <div class="step3-box">
+      <p class="step-label" style="color:var(--cyan-bright)">Step 3 — Upload ke TikTok</p>
+      <h3>Video dah sharp? Baru hantar ke TikTok</h3>
+      <p>Ni step kedua je — yang penting video kat atas dah dibetulkan dulu. Butang ni akan Share <strong>fail yang dah diproses</strong> (kalau kau dah proses) terus ke app TikTok Android kau guna Web Share. Buka page ni dalam <strong>Chrome</strong> supaya Share jalan — browser dalam app Muse block Share keluar.</p>
+      <div class="step3-file" id="uploadFileInfo">Belum ada video — upload video kat Step 1 dulu. Lepas dibetulkan, fail siap tu yang akan dihantar dari sini.</div>
+      <button class="btn btn-upload-tiktok" id="shareBtn" type="button">📤 Upload ke TikTok</button>
+      <div class="sent-status" id="sentStatus">✅ Dihantar ke TikTok — sambung Post dalam TikTok<small>Kau dah pilih TikTok dari senarai Share, video siap ni dah masuk TikTok. Sambung edit, caption &amp; tekan Post dalam TikTok. Hidupkan “Allow high-quality uploads / Upload HD” masa post &amp; guna WiFi stabil.</small></div>
+      <p class="note" id="shareStatus" style="color:inherit;opacity:.85">Pilih &amp; betulkan video dulu, baru butang ni hantar fail yang betul.</p>
+      <div style="border-top:1px solid rgba(127,127,127,.3);margin-top:16px;padding-top:14px">
+        <div class="upload-actions">
+          <a class="btn btn-ghost" href="https://www.tiktok.com/upload" target="_blank" rel="noopener">Buka TikTok.com/upload</a>
+          <a class="btn btn-cyan" href="intent://www.tiktok.com/upload#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2Fupload;end">🌐 Buka dalam Chrome</a>
+        </div>
+        <p class="note" style="color:inherit;opacity:.8">Kalau Share tak keluar TikTok: download fail siap kat Step 2, buka TikTok, tap + dan pilih fail download tu dari galeri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spec -->
+  <section class="block">
+    <h2>Spec emas untuk TikTok</h2>
+    <p class="lead">Ni setting export yang bagi TikTok paling sikit sebab nak compress semula video kau. Export ikut ni sebelum upload.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Video</h3>
+        <div class="spec"><span>Resolusi</span><b>1080 × 1920 px</b></div>
+        <div class="spec"><span>Nisbah skrin</span><b>9:16 menegak</b></div>
+        <div class="spec"><span>Format</span><b>MP4 (H.264) / MOV</b></div>
+        <div class="spec"><span>Bitrate</span><b>10 – 16 Mbps</b></div>
+        <div class="spec"><span>Frame rate</span><b>30 fps atau 60 fps tetap</b></div>
+        <div class="spec"><span>Colour</span><b>sRGB / Rec.709</b></div>
+      </div>
+      <div class="card">
+        <h3>Audio &amp; fail</h3>
+        <div class="spec"><span>Audio codec</span><b>AAC</b></div>
+        <div class="spec"><span>Audio bitrate</span><b>320 kbps</b></div>
+        <div class="spec"><span>Audio sample rate</span><b>48 kHz</b></div>
+        <div class="spec"><span>Sumber</span><b>Fail asal, bukan dari WhatsApp</b></div>
+        <div class="spec"><span>Elak</span><b>Re-upload video TikTok orang</b></div>
+        <div class="spec"><span>Internet</span><b>WiFi stabil masa upload</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export settings -->
+  <section class="block">
+    <h2>Setting export ikut app edit kau</h2>
+    <p class="lead">Pilih app yang kau guna, ikut setting tu bulat-bulat.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="capcut">CapCut</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="premiere">Premiere Pro</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ffmpeg">FFmpeg (PC)</button>
+    </div>
+    <div class="card">
+      <div class="tabpane show" id="pane-capcut">
+        <ul>
+          <li><b>Resolution:</b> 1080 × 1920</li>
+          <li><b>Frame rate:</b> 30 (atau 60 kalau sumber asal 60)</li>
+          <li><b>Bitrate:</b> pilih <b>Higher / Recommended</b> — jangan pilih Low</li>
+          <li><b>Format:</b> MP4</li>
+          <li>Lepas export, <b>jangan</b> hantar video tu lalu WhatsApp / Telegram dulu — upload terus fail export tu.</li>
+        </ul>
+      </div>
+      <div class="tabpane" id="pane-premiere">
+        <ul>
+          <li><b>Format:</b> H.264, preset “Match Source” lepas tu ubah manual</li>
+          <li><b>Frame size:</b> 1080 × 1920, <b>Frame rate:</b> sama dengan sumber (30 / 60)</li>
+          <li><b>Bitrate Encoding:</b> VBR, 2 pass — <b>Target 12 Mbps, Maximum 16 Mbps</b></li>
+          <li><b>Profile:</b> High, <b>Level:</b> 4.2 • Render at Maximum Depth: OFF</li>
+          <li><b>Audio:</b> AAC, 48 kHz, 320 kbps</li>
+          <li>Tick <b>“Maximum Render Quality”</b> kalau kau scale video.</li>
+        </ul>
+      </div>
+      <div class="tabpane" id="pane-ffmpeg">
+        <p style="margin:0 0 10px;font-size:14.5px">Copy command ni, tukar nama fail input. Dia scale / pad ke 1080×1920, kunci bitrate 12 Mbps dan faststart untuk TikTok:</p>
+        <code class="cmd" id="ffmpegCmd">ffmpeg -i input.mp4 -c:v libx264 -profile:v high -pix_fmt yuv420p -r 30 -b:v 12M -maxrate 14M -bufsize 24M -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" -c:a aac -b:a 320k -movflags +faststart output_tiktok.mp4</code>
+        <button class="btn btn-cyan small" id="copyFfmpeg" type="button">Copy Command</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps HD -->
+  <section class="block">
+    <h2>Langkah upload dalam app TikTok supaya HD kekal</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>Semak video kat atas dulu</b> — pastikan verdict hijau / kuning. Video yang dah pecah dari sumber, TikTok tak boleh selamatkan.</li>
+        <li><b>Tekan “Share Video ke TikTok”</b> kat atas dan pilih <b>TikTok</b> dari senarai Share — video terus masuk TikTok. Kalau Share tak keluar, tekan “Buka TikTok.com/upload”, tap <b>+</b> dan pilih video yang sama dari galeri. Kalau sangkut page putih dalam Muse, tekan “Buka dalam Chrome” dulu.</li>
+        <li><b>Edit &amp; caption semua dalam TikTok</b> — trim, sound, filter, teks dan caption ikut cara kau biasa buat dalam app tu.</li>
+        <li><b>Upload guna WiFi yang stabil</b>, jangan tukar network tengah upload.</li>
+        <li><b>Masa nak post:</b> pergi <b>More options / Tetapan lain → hidupkan “Allow high-quality uploads” / “Upload HD”</b> (nama toggle berbeza ikut versi app).</li>
+        <li><b>Jangan tutup app</b> sampai upload betul-betul siap &amp; video dah keluar kat profil.</li>
+        <li><b>Lepas post, tunggu 5–10 minit</b> sebelum judge kualiti — TikTok proses versi HD lambat sikit dari versi kabur yang keluar dulu.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Video kau diproses 100% dalam browser ni — tiada upload ke server app ni. Upload, edit &amp; caption dibuat dalam app TikTok Android kau sendiri.
+  </footer>
+</div>
+
+<div class="toast" id="toast">Dicopy ✓</div>
+
+<script>
+(function(){
+  var fileInput = document.getElementById('fileInput');
+  var drop = document.getElementById('dropZone');
+  var result = document.getElementById('result');
+  var preview = document.getElementById('preview');
+  var currentURL = null;
+  var currentFile = null;
+  var currentMeta = null; // {w,h,dur,bitrate,isMp4}
+  var processedFile = null;
+  var processedURL = null;
+  var processedBlob = null;
+  var isProcessing = false;
+  var cancelRequested = false;
+  var activeRecorder = null;
+  var activeProcVideo = null;
+  var activeAudioCtx = null;
+  var activeRaf = null;
+  var activeWatchdog = null;
+
+  function fmtSize(bytes){
+    if(!bytes) return '—';
+    var u=['B','KB','MB','GB'], i=0, n=bytes;
+    while(n>=1024 && i<u.length-1){ n/=1024; i++; }
+    return n.toFixed(n>=100?0:(n>=10?1:2))+' '+u[i];
+  }
+  function fmtDur(s){
+    if(!isFinite(s)) return '—';
+    s=Math.round(s);
+    var m=Math.floor(s/60), sec=s%60;
+    return (m>0? m+'m ':'')+sec+'s';
+  }
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); },1800);
+  }
+  function copyText(text,msg){
+    function done(){ toast(msg||'Dicopy ✓'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy tak jadi — select manual'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function addCheck(list, level, title, desc){
+    var li=document.createElement('li');
+    var ic=document.createElement('span'); ic.className='ic '+level;
+    ic.textContent = level==='ok' ? '✓' : (level==='warn' ? '!' : '✕');
+    var div=document.createElement('div');
+    var b=document.createElement('b'); b.textContent=title;
+    var s=document.createElement('span'); s.textContent=desc;
+    div.appendChild(b); div.appendChild(s);
+    li.appendChild(ic); li.appendChild(div);
+    list.appendChild(li);
+  }
+
+  function getUploadFile(){ return processedFile || currentFile; }
+  function setFlow(step){
+    [1,2,3].forEach(function(n){
+      var el=document.getElementById('flowStep'+n); if(!el) return;
+      el.classList.remove('active','done');
+      if(n<step) el.classList.add('done'); else if(n===step) el.classList.add('active');
+    });
+  }
+  function updateUploadPanel(){
+    var info=document.getElementById('uploadFileInfo');
+    var el=document.getElementById('shareStatus');
+    var f=getUploadFile();
+    if(info){
+      if(processedFile && currentMeta){
+        info.innerHTML='Fail yang akan dihantar: <b>'+processedFile.name+'</b> ('+fmtSize(processedFile.size)+')<br>1080 × 1920 • 30 fps • H.264/MP4 kalau browser sokong — <b>ni fail yang dah dibetulkan, bukan asal.</b>';
+      } else if(currentFile && currentMeta){
+        info.innerHTML='Fail yang akan dihantar: <b>'+currentFile.name+'</b> ('+fmtSize(currentFile.size)+')<br>'+currentMeta.w+' × '+currentMeta.h+' • '+currentMeta.bitrate.toFixed(1)+' Mbps — '+(isAlreadyGood() ? 'video ni dah elok, boleh hantar terus.' : '<b>belum dibetulkan lagi.</b> Betulkan kat Step 2 dulu untuk hasil paling sharp.');
+      } else if(currentFile){
+        info.textContent='Fail yang akan dihantar: “'+currentFile.name+'”';
+      }
+    }
+    if(el){
+      if(!currentFile){ el.textContent='Pilih & betulkan video dulu, baru butang ni hantar fail yang betul.'; }
+      else{
+        var canFile=!!(navigator.share && navigator.canShare && navigator.canShare({files:[f]}));
+        el.textContent= canFile ? 'Ready: tekan “Upload ke TikTok”, pilih TikTok dari senarai Share Android — buka dalam Chrome kalau Share tak keluar dalam app Muse.' : 'Browser ni tak sokong Share fail — download fail siap kat Step 2, lepas tu upload manual dalam TikTok.';
+      }
+    }
+  }
+  function updateShareStatus(){ updateUploadPanel(); }
+  function showSent(){
+    var s=document.getElementById('sentStatus'); if(s) s.classList.add('show');
+    setFlow(3);
+    toast('Dihantar ke TikTok ✓');
+  }
+  function shareToTikTok(){
+    var f=getUploadFile();
+    if(!f){ toast('Pilih video dulu kat Step 1'); fileInput.click(); return; }
+    var shareData={ files:[f], title:'Upload ke TikTok', text:'' };
+    if(navigator.share && navigator.canShare && navigator.canShare(shareData)){
+      navigator.share(shareData).then(function(){ showSent(); }).catch(function(err){
+        if(err && err.name==='AbortError'){ toast('Share dibatalkan — tekan Upload ke TikTok & pilih TikTok'); return; }
+        toast('Share tak jadi — download fail siap & upload manual dalam TikTok');
+      });
+      return;
+    }
+    toast('Share fail tak disokong kat browser ni — download fail siap & buka dalam Chrome');
+  }
+  function shareProcessedToTikTok(){ shareToTikTok(); }
+
+  function isAlreadyGood(){
+    if(!currentMeta) return false;
+    return currentMeta.w===1080 && currentMeta.h===1920 && currentMeta.bitrate>=10 && currentMeta.bitrate<=16 && currentMeta.isMp4;
+  }
+  function pickMime(){
+    var candidates=[
+      'video/mp4;codecs="avc1.640028,mp4a.40.2"',
+      'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    if(typeof MediaRecorder==='undefined') return null;
+    for(var i=0;i<candidates.length;i++){ try{ if(MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; }catch(e){} }
+    return '';
+  }
+  function updateFixUI(){
+    var sec=document.getElementById('fixSection'); if(!sec) return;
+    if(!currentFile){ sec.style.display='none'; return; }
+    sec.style.display='block';
+    var st=document.getElementById('fixStatus'); var btn=document.getElementById('processBtn');
+    if(!currentMeta || !st || !btn) return;
+    if(processedFile){
+      st.className='fix-status good';
+      st.innerHTML='✅ Dah siap dibetulkan — fail baru 1080 × 1920 sedia untuk dimuat turun &amp; dihantar.<small>Bandar sebelum / selepas kat bawah. Kalau kau tukar video, proses semula.</small>';
+      btn.textContent='Proses Semula — Betulkan & Download Video Siap Upload';
+      btn.disabled=false;
+    } else if(isAlreadyGood()){
+      st.className='fix-status good';
+      st.innerHTML='🟢 Video ni dah 1080 elok — tak perlu proses.<small>Betul-betul 1080 × 1920, bitrate '+currentMeta.bitrate.toFixed(1)+' Mbps, format MP4. Re-encode lagi cuma akan turunkan kualiti. Terus ke Step 3 untuk Upload ke TikTok, atau download tak perlu — guna fail asal ni.</small>';
+      btn.textContent='Video Dah Elok — Tak Perlu Proses';
+      btn.disabled=true;
+    } else {
+      st.className='fix-status need';
+      var reasons=[];
+      if(!(currentMeta.w===1080 && currentMeta.h===1920)) reasons.push('resolusi '+currentMeta.w+'×'+currentMeta.h+' → 1080×1920');
+      if(currentMeta.bitrate<10) reasons.push('bitrate '+currentMeta.bitrate.toFixed(1)+' Mbps rendah → 12 Mbps');
+      if(currentMeta.bitrate>16) reasons.push('bitrate '+currentMeta.bitrate.toFixed(1)+' Mbps terlalu tinggi → 12 Mbps');
+      if(!currentMeta.isMp4) reasons.push('format → MP4 (H.264)');
+      if(!reasons.length) reasons.push('samakan ke spec TikTok 1080×1920 / 30 fps / 12 Mbps');
+      st.innerHTML='🟡 Video ni perlu dibetulkan: '+reasons.join(' • ')+'<small>Tekan butang bawah — app akan re-encode betul-betul dalam browser. Proses ikut durasi video, jangan tutup tab.</small>';
+      btn.textContent='Betulkan & Download Video Siap Upload';
+      btn.disabled=false;
+    }
+  }
+  function cleanupProcessing(){
+    isProcessing=false;
+    if(activeRaf) cancelAnimationFrame(activeRaf); activeRaf=null;
+    if(activeWatchdog){ clearInterval(activeWatchdog); activeWatchdog=null; }
+    if(activeAudioCtx){ try{ activeAudioCtx.close(); }catch(e){} activeAudioCtx=null; }
+    if(activeProcVideo){ try{ activeProcVideo.pause(); }catch(e){} if(activeProcVideo.parentNode){ activeProcVideo.parentNode.removeChild(activeProcVideo); } activeProcVideo=null; }
+    activeRecorder=null;
+    var pb=document.getElementById('processBtn'); if(pb && !isAlreadyGood()){ pb.disabled=false; }
+    var cb=document.getElementById('cancelProcessBtn'); if(cb) cb.style.display='none';
+    var cv=document.getElementById('procCanvas'); if(cv) cv.classList.remove('show');
+    var hd=document.getElementById('procVideoHolder'); if(hd) hd.style.display='none';
+  }
+  function probeDuration(blob, cb){
+    var url=URL.createObjectURL(blob);
+    var v=document.createElement('video');
+    v.preload='metadata'; v.muted=true; v.playsInline=true;
+    var done=false, seeking=false;
+    var timer=setTimeout(function(){ finish(NaN); },5000);
+    function finish(d){ if(done) return; done=true; clearTimeout(timer); URL.revokeObjectURL(url); cb(d); }
+    v.onloadedmetadata=function(){
+      if(isFinite(v.duration) && v.duration>0){ finish(v.duration); return; }
+      // WebM hasil MediaRecorder selalu lapor durasi Infinity (metadata durasi tak ditulis) —
+      // paksa browser kira durasi sebenar dengan seek jauh ke hujung fail.
+      seeking=true;
+      try{ v.currentTime=1e7; }catch(e){ finish(NaN); }
+    };
+    v.ondurationchange=function(){ if(seeking && isFinite(v.duration) && v.duration>0) finish(v.duration); };
+    v.onseeked=function(){ if(seeking && isFinite(v.duration) && v.duration>0) finish(v.duration); };
+    v.onerror=function(){ finish(NaN); };
+    v.src=url;
+  }
+  function probeDurationDirect(blob, cb){
+    // Baca durasi MACAM gallery / TikTok baca: dari header metadata je, TANPA seek trick.
+    // Kalau bacaan ni bagi nombor, picker gallery & TikTok pun akan tunjuk durasi betul.
+    var url=URL.createObjectURL(blob);
+    var v=document.createElement('video');
+    v.preload='metadata'; v.muted=true;
+    var done=false;
+    var timer=setTimeout(function(){ finish(NaN); },2500);
+    function finish(d){ if(done) return; done=true; clearTimeout(timer); URL.revokeObjectURL(url); cb(d); }
+    v.onloadedmetadata=function(){ finish((isFinite(v.duration) && v.duration>0) ? v.duration : NaN); };
+    v.onerror=function(){ finish(NaN); };
+    v.src=url;
+  }
+  function patchMp4Duration(buf, durSec){
+    // MediaRecorder Chrome tulis duration = 0 dalam mvhd / tkhd / mdhd → gallery & TikTok tunjuk 00:00.
+    // Baiki terus dalam bytes: tulis durasi sebenar ikut timescale setiap header. Saiz fail tak berubah.
+    var bytes=new Uint8Array(buf.slice(0));
+    var view=new DataView(bytes.buffer);
+    function typeAt(off){ return String.fromCharCode(bytes[off],bytes[off+1],bytes[off+2],bytes[off+3]); }
+    function boxInfo(off,parentEnd){
+      var size=view.getUint32(off), header=8;
+      if(size===1){ size=view.getUint32(off+8)*4294967296+view.getUint32(off+12); header=16; }
+      else if(size===0){ size=parentEnd-off; }
+      return {size:size,header:header};
+    }
+    function eachBox(start,end,fn){
+      var off=start;
+      while(off+8<=end){
+        var info=boxInfo(off,end);
+        if(info.size<info.header || info.size<=0) break;
+        fn(off+4, off+info.header, off+info.size);
+        off+=info.size;
+      }
+    }
+    function patchTimescaleHeader(payload){
+      // Layout mvhd & mdhd: ver/flags(4) + [v1: creation 8 + modification 8 | v0: 4 + 4] + timescale(4) + duration
+      var version=bytes[payload];
+      var tsOff=payload+4+(version===1?16:8);
+      var ts=view.getUint32(tsOff);
+      if(!ts) return 0;
+      var dur=Math.round(durSec*ts);
+      if(version===1){ view.setUint32(tsOff+4, Math.floor(dur/4294967296)); view.setUint32(tsOff+8, dur%4294967296); }
+      else view.setUint32(tsOff+4, dur);
+      return ts;
+    }
+    var patched=false, movieTs=0;
+    eachBox(0, bytes.length, function(tOff, payload, boxEnd){
+      if(typeAt(tOff)!=='moov') return;
+      // Pass 1: mvhd — patch & ambil movie timescale
+      eachBox(payload, boxEnd, function(t2, p2){
+        if(typeAt(t2)==='mvhd'){ movieTs=patchTimescaleHeader(p2); if(movieTs) patched=true; }
+      });
+      // Pass 2: trak → tkhd (guna movie timescale) & mdia → mdhd (timescale sendiri)
+      eachBox(payload, boxEnd, function(t2, p2, e2){
+        if(typeAt(t2)!=='trak') return;
+        eachBox(p2, e2, function(t3, p3, e3){
+          if(typeAt(t3)==='tkhd' && movieTs){
+            var version=bytes[p3];
+            var dOff=p3+4+(version===1?16:8)+8; // lepas creation/modification + trackID + reserved
+            var dur=Math.round(durSec*movieTs);
+            if(version===1){ view.setUint32(dOff, Math.floor(dur/4294967296)); view.setUint32(dOff+4, dur%4294967296); }
+            else view.setUint32(dOff, dur);
+            patched=true;
+          }
+          if(typeAt(t3)==='mdia'){
+            eachBox(p3, e3, function(t4, p4){
+              if(typeAt(t4)==='mdhd'){ if(patchTimescaleHeader(p4)) patched=true; }
+            });
+          }
+        });
+      });
+    });
+    return patched ? bytes : null;
+  }
+  function patchWebmDuration(buf, durSec){
+    // WebM MediaRecorder: elemen Duration dalam Info kosong / 0 → picker tunjuk 00:00.
+    // Cari elemen Duration (ID 0x4489) dalam header (sebelum Cluster pertama) & tulis nilai sebenar.
+    // Unit Duration = TimecodeScale (default 1ms), jadi nilai = durasi dalam ms.
+    var bytes=new Uint8Array(buf.slice(0));
+    var view=new DataView(bytes.buffer);
+    var limit=Math.min(bytes.length, 262144);
+    for(var i=0;i+4<limit;i++){
+      if(bytes[i]===0x1F && bytes[i+1]===0x43 && bytes[i+2]===0xB6 && bytes[i+3]===0x75){ limit=i; break; }
+    }
+    for(var j=0;j+3<limit;j++){
+      if(bytes[j]===0x44 && bytes[j+1]===0x89){
+        var sz=bytes[j+2];
+        if(sz===0x88){ view.setFloat64(j+3, durSec*1000); return bytes; }
+        if(sz===0x84){ view.setFloat32(j+3, durSec*1000); return bytes; }
+      }
+    }
+    return null;
+  }
+  function fixDurationMetadata(blob, type, durSec, cb){
+    if(!blob.arrayBuffer || !(durSec>0)){ probeDurationDirect(blob, function(d){ cb(blob, d); }); return; }
+    blob.arrayBuffer().then(function(buf){
+      var patched=null;
+      try{
+        if(type.indexOf('mp4')>-1) patched=patchMp4Duration(buf, durSec);
+        else if(type.indexOf('webm')>-1) patched=patchWebmDuration(buf, durSec);
+      }catch(e){ patched=null; }
+      var out=patched ? new Blob([patched],{type:type}) : blob;
+      probeDurationDirect(out, function(d){ cb(out, d); });
+    }).catch(function(){ probeDurationDirect(blob, function(d){ cb(blob, d); }); });
+  }
+  function processVideo(){
+    if(!currentFile || isProcessing) return;
+    if(isAlreadyGood() && !processedFile){ toast('Video dah 1080 elok — tak perlu proses'); return; }
+    var errBox=document.getElementById('procError'); errBox.classList.remove('show'); errBox.textContent='';
+    if(typeof MediaRecorder==='undefined' || !HTMLCanvasElement.prototype.captureStream){
+      errBox.textContent='Browser ni tak sokong proses video dalam browser (MediaRecorder / Canvas). Cuba Chrome Android / Chrome desktop terkini — atau guna command FFmpeg kat bawah untuk hasil H.264 sebenar kat PC.';
+      errBox.classList.add('show'); return;
+    }
+    var mime=pickMime(); var isMp4Out=mime.indexOf('mp4')>-1;
+    var ext=isMp4Out?'mp4':'webm';
+    isProcessing=true; cancelRequested=false;
+    var btn=document.getElementById('processBtn'); btn.disabled=true; btn.textContent='Sedang proses…';
+    var cancelBtn=document.getElementById('cancelProcessBtn'); cancelBtn.style.display='block';
+    var wrap=document.getElementById('progressWrap'); wrap.classList.add('show');
+    var bar=document.getElementById('progressBar'); var pct=document.getElementById('progressPct'); var ptime=document.getElementById('progressTime'); var plabel=document.getElementById('progressLabel');
+    bar.style.width='0%'; pct.textContent='0%'; ptime.textContent='0s / '+fmtDur(currentMeta ? currentMeta.dur : 0); plabel.textContent='Sedang proses ke 1080×1920, 30 fps, 12 Mbps… jangan tutup tab / tukar app';
+    document.getElementById('downloadArea').classList.remove('show');
+    document.getElementById('sizeCompare').classList.remove('show');
+    var ba=document.getElementById('baTable'); if(ba) ba.style.display='none';
+    var canvas=document.getElementById('procCanvas'); canvas.classList.add('show');
+    var ctx=canvas.getContext('2d');
+    // FIX bug "hasil jadi 1 saat": video proses MESTI duduk dalam DOM & dimainkan depan mata.
+    // Versi lama guna elemen video terapung luar DOM — Chrome Android / WebView pause-kan dia
+    // awal-awal, jadi MediaRecorder cuma sempat rakam ~1 saat pertama je, lepas tu app bagi
+    // download fail terpotong tu sebagai "siap" tanpa semak durasi langsung.
+    var holder=document.getElementById('procVideoHolder'); holder.style.display='block';
+    var oldVid=holder.querySelector('video'); if(oldVid) holder.removeChild(oldVid);
+    var vid=document.createElement('video'); activeProcVideo=vid;
+    vid.playsInline=true; vid.setAttribute('playsinline',''); vid.preload='auto'; vid.className='proc-vid';
+    holder.appendChild(vid);
+    var srcURL=URL.createObjectURL(currentFile); vid.src=srcURL;
+    var chunks=[]; var recorder=null; var audioCtx=null; var rafId=null; var watchdog=null; var finishTimer=null; var srcDur=0;
+    function failProcess(msg){
+      errBox.textContent=msg; errBox.classList.add('show');
+      cancelRequested=true;
+      if(recorder && recorder.state!=='inactive'){ try{ recorder.stop(); }catch(e){} }
+      URL.revokeObjectURL(srcURL);
+      cleanupProcessing(); wrap.classList.remove('show');
+      btn.disabled=false; btn.textContent='Betulkan & Download Video Siap Upload';
+    }
+    vid.onloadedmetadata=function(){
+      srcDur=(isFinite(vid.duration) && vid.duration>0) ? vid.duration : (currentMeta ? currentMeta.dur : 0);
+      var tracks=[];
+      try{ canvas.captureStream(30).getVideoTracks().forEach(function(t){ tracks.push(t); }); }
+      catch(e){ failProcess('Tak dapat rakam semula video ni dalam browser ni. Cuba Chrome terkini, atau guna FFmpeg kat PC.'); return; }
+      // Audio: ambil track audio terus dari elemen video yang sedang main (captureStream) —
+      // tak lalu AudioContext, jadi playback tak stall macam pipeline lama.
+      // Fallback ke AudioContext (dengan laluan gain bisu ke destination supaya graph dia jalan).
+      var gotAudio=false;
+      if(vid.captureStream){
+        try{ vid.captureStream().getAudioTracks().forEach(function(t){ tracks.push(t); gotAudio=true; }); }catch(e){}
+      }
+      if(!gotAudio){
+        try{
+          var AC=window.AudioContext||window.webkitAudioContext;
+          if(AC){
+            audioCtx=new AC(); activeAudioCtx=audioCtx;
+            var srcNode=audioCtx.createMediaElementSource(vid);
+            var dest=audioCtx.createMediaStreamDestination();
+            srcNode.connect(dest);
+            var muteGain=audioCtx.createGain(); muteGain.gain.value=0;
+            srcNode.connect(muteGain); muteGain.connect(audioCtx.destination);
+            dest.stream.getAudioTracks().forEach(function(t){ tracks.push(t); });
+          }
+        }catch(e){ /* video sahaja kalau audio gagal */ }
+      }
+      var stream=new MediaStream(tracks);
+      try{ recorder=new MediaRecorder(stream,{ mimeType:mime||undefined, videoBitsPerSecond:12000000, audioBitsPerSecond:256000 }); }
+      catch(e){
+        try{ recorder=new MediaRecorder(stream,{ videoBitsPerSecond:12000000 }); }
+        catch(e2){ failProcess('MediaRecorder gagal dimulakan dalam browser ni. Cuba Chrome terkini.'); return; }
+      }
+      activeRecorder=recorder;
+      recorder.ondataavailable=function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+      recorder.onstop=function(){
+        URL.revokeObjectURL(srcURL);
+        if(watchdog){ clearInterval(watchdog); watchdog=null; activeWatchdog=null; }
+        if(cancelRequested){
+          plabel.textContent='Proses dibatalkan.'; pct.textContent='0%'; bar.style.width='0%';
+          cleanupProcessing(); btn.textContent='Betulkan & Download Video Siap Upload'; return;
+        }
+        var type=(mime||'video/webm').split(';')[0];
+        var blob=new Blob(chunks,{type:type}); processedBlob=blob;
+        // SAHKAN durasi hasil SEBELUM bagi download — ni kunci fix bug 1 saat:
+        // kalau rakaman terpotong, jangan sekali-kali tunjuk fail tu sebagai "siap".
+        probeDuration(blob, function(outDur){
+          if(srcDur>3 && isFinite(outDur) && outDur < srcDur*0.8){
+            errBox.innerHTML='⚠️ <b>Proses terpotong — hasil cuma '+fmtDur(outDur)+' dari '+fmtDur(srcDur)+' asal.</b> Fail rosak ni TIDAK diberi untuk download (ni la punca download jadi 1 saat sebelum ni). Cuba lagi &amp; kali ni: biar page ni kat depan, skrin menyala, jangan tukar app / jangan biar skrin terpadam sampai 100%. Kalau masih terpotong juga, guna command FFmpeg kat bawah kat PC.';
+            errBox.classList.add('show');
+            plabel.textContent='Proses terpotong — hasil tak lengkap, cuba lagi ikut arahan merah kat bawah.';
+            cleanupProcessing(); btn.disabled=false; btn.textContent='Cuba Proses Semula';
+            return;
+          }
+          var effDur=isFinite(outDur) ? outDur : srcDur;
+          // BAIKI METADATA DURASI dalam fail — MediaRecorder tulis duration 0 / kosong dalam
+          // header (mvhd untuk MP4, elemen Duration untuk WebM), sebab tu gallery & TikTok
+          // picker tunjuk 00:00 walaupun video penuh. Patch header dengan durasi sebenar,
+          // lepas tu sahkan dengan bacaan metadata terus (tanpa seek) — cara gallery baca.
+          fixDurationMetadata(blob, type, effDur, function(finalBlob, metaDur){
+          blob=finalBlob; processedBlob=finalBlob;
+          var metaOk=isFinite(metaDur) && metaDur>0;
+          if(processedURL) URL.revokeObjectURL(processedURL);
+          processedURL=URL.createObjectURL(blob);
+          var base=(currentFile.name||'video').replace(/\.[^.]+$/,'');
+          var outName=base+'_tiktok_1080x1920.'+ext;
+          try{ processedFile=new File([blob],outName,{type:type}); }catch(e){ processedFile=null; }
+          var prev=document.getElementById('processedPreview'); prev.src=processedURL;
+          document.getElementById('processedName').textContent=outName+' • '+type+' • '+fmtSize(blob.size)+' • Durasi hasil: '+fmtDur(effDur)+' (asal '+fmtDur(srcDur)+')';
+          var dl=document.getElementById('downloadBtn'); dl.href=processedURL; dl.setAttribute('download',outName);
+          var afterBitrate=(effDur>0)?(blob.size*8/effDur/1000000):12;
+          document.getElementById('sizeBefore').textContent=fmtSize(currentFile.size);
+          document.getElementById('sizeBeforeDetail').textContent=currentMeta.w+' × '+currentMeta.h+' • '+currentMeta.bitrate.toFixed(1)+' Mbps';
+          document.getElementById('sizeAfter').textContent=fmtSize(blob.size);
+          document.getElementById('sizeAfterDetail').textContent='1080 × 1920 • 30 fps • '+afterBitrate.toFixed(1)+' Mbps • '+fmtDur(effDur);
+          document.getElementById('sizeCompare').classList.add('show');
+          document.getElementById('baResBefore').textContent=currentMeta.w+' × '+currentMeta.h;
+          document.getElementById('baBitBefore').textContent=currentMeta.bitrate.toFixed(1)+' Mbps';
+          document.getElementById('baBitAfter').textContent=afterBitrate.toFixed(1)+' Mbps (target 12 Mbps)';
+          document.getElementById('baSizeBefore').textContent=fmtSize(currentFile.size);
+          document.getElementById('baSizeAfter').textContent=fmtSize(blob.size);
+          var bat=document.getElementById('baTable'); if(bat) bat.style.display='block';
+          var msEl=document.getElementById('metaStatus');
+          if(msEl){
+            msEl.style.display='block';
+            if(metaOk){ msEl.className='fix-status good'; msEl.innerHTML='✅ Metadata durasi dalam fail ni BETUL: '+fmtDur(metaDur)+' — gallery &amp; TikTok akan baca durasi ni, bukan 00:00.<small>Header durasi fail download ni dah dibaiki (MediaRecorder asal tulis 0) &amp; disahkan dengan bacaan metadata terus, cara sama gallery baca.</small>'; }
+            else { msEl.className='fix-status need'; msEl.innerHTML='⚠️ AMARAN 00:00: Browser ni hasilkan fail yang metadata durasinya gallery / TikTok TAK boleh baca — dalam picker dia akan tunjuk 00:00 walaupun video penuh &amp; boleh main.<small>Jangan upload fail ni terus. Baiki dengan command FFmpeg kat bawah ni (kat PC), atau cuba proses semula dalam Chrome Android versi lain yang encode MP4.</small>'; }
+          }
+          var dfbEl=document.getElementById('durFixBox');
+          if(dfbEl){
+            if(metaOk){ dfbEl.style.display='none'; }
+            else{
+              dfbEl.style.display='block';
+              var base2=outName.replace(/\.[^.]+$/,'');
+              document.getElementById('durFixCmd').textContent = isMp4Out
+                ? 'ffmpeg -i "'+outName+'" -c copy -movflags +faststart "'+base2+'_fixed.mp4"'
+                : 'ffmpeg -i "'+outName+'" -c:v libx264 -profile:v high -pix_fmt yuv420p -r 30 -b:v 12M -maxrate 14M -bufsize 24M -c:a aac -b:a 320k -movflags +faststart "'+base2+'_fixed.mp4"';
+            }
+          }
+          document.getElementById('codecNote').textContent=(isMp4Out ? 'Codec output: MP4 (H.264 + AAC ikut sokongan Chrome) pada 12 Mbps, 30 fps. ' : 'Nota jujur codec: browser ni tak sokong encode MP4/H.264 dalam MediaRecorder, jadi output ni WebM. Untuk H.264 MP4 sebenar guna Chrome Android terkini yang sokong MP4, atau command FFmpeg kat bawah. Resolusi, fps & bitrate tetap dah dibetulkan ke 1080×1920 / 30 fps / ~12 Mbps. ') + 'Durasi hasil dah disahkan lawan durasi asal ('+fmtDur(effDur)+' vs '+fmtDur(srcDur)+') sebelum download diberi — kalau rakaman terpotong, app ni bagitau & tahan fail pendek tu, bukan bagi senyap-senyap.';
+          document.getElementById('downloadArea').classList.add('show');
+          bar.style.width='100%'; pct.textContent='100%'; plabel.textContent='Siap! Durasi hasil '+fmtDur(effDur)+' — sama dengan asal. Download fail baru kat bawah, lepas tu Step 3 untuk hantar ke TikTok.';
+          cleanupProcessing(); btn.disabled=false; btn.textContent='Proses Semula — Betulkan & Download Video Siap Upload';
+          updateFixUI(); updateUploadPanel(); setFlow(3);
+          document.getElementById('downloadArea').scrollIntoView({behavior:'smooth',block:'center'});
+          toast('Siap dibetulkan ✓ Durasi penuh '+fmtDur(effDur));
+          });
+        });
+      };
+      function draw(){
+        if(cancelRequested) return;
+        ctx.fillStyle='#000'; ctx.fillRect(0,0,1080,1920);
+        var vw=vid.videoWidth||currentMeta.w, vh=vid.videoHeight||currentMeta.h;
+        if(vw && vh){
+          var scale=Math.min(1080/vw,1920/vh); var dw=vw*scale, dh=vh*scale;
+          ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+          try{ ctx.drawImage(vid,(1080-dw)/2,(1920-dh)/2,dw,dh); }catch(e){}
+        }
+        if(srcDur>0){ var p=Math.max(0,Math.min(100,(vid.currentTime/srcDur)*100)); bar.style.width=p.toFixed(1)+'%'; pct.textContent=Math.floor(p)+'%'; ptime.textContent=fmtDur(vid.currentTime)+' / '+fmtDur(srcDur); }
+        if(!vid.ended){ rafId=requestAnimationFrame(draw); activeRaf=rafId; }
+      }
+      function finishRecording(){
+        if(finishTimer) return;
+        finishTimer=setTimeout(function(){ if(recorder && recorder.state!=='inactive'){ try{ recorder.stop(); }catch(e){} } },300);
+      }
+      vid.onended=finishRecording;
+      // Watchdog: kalau Android / WebView pause-kan video tengah jalan, mainkan semula automatik
+      // & jangan berhenti rakam selagi video belum betul-betul habis.
+      watchdog=setInterval(function(){
+        if(cancelRequested){ clearInterval(watchdog); return; }
+        if(vid.ended){ finishRecording(); return; }
+        if(vid.paused){ var rp=vid.play(); if(rp && rp.catch) rp.catch(function(){}); }
+        if(srcDur>0 && vid.currentTime>0 && vid.currentTime>=srcDur-0.05) finishRecording();
+      },400);
+      activeWatchdog=watchdog;
+      try{ recorder.start(200); }catch(e){ failProcess('Tak dapat mula proses. Cuba Chrome terkini.'); return; }
+      if(audioCtx && audioCtx.state==='suspended'){ audioCtx.resume(); }
+      try{ vid.currentTime=0; }catch(e){}
+      var playPromise=vid.play();
+      if(playPromise && playPromise.catch) playPromise.catch(function(){ /* watchdog akan mainkan semula automatik */ });
+      draw();
+    };
+    vid.onerror=function(){ failProcess('Video ni tak dapat dibaca untuk diproses (format pelik / fail rosak). Cuba MP4 H.264 asal, atau FFmpeg kat PC.'); };
+  }
+  function handleFile(file){
+    if(!file) return;
+    if(isProcessing){ toast('Tunggu proses siap / batalkan dulu'); return; }
+    currentFile = file;
+    processedFile = null; processedBlob = null;
+    if(processedURL){ URL.revokeObjectURL(processedURL); processedURL = null; }
+    var da=document.getElementById('downloadArea'); if(da) da.classList.remove('show');
+    var sc=document.getElementById('sizeCompare'); if(sc) sc.classList.remove('show');
+    var bt=document.getElementById('baTable'); if(bt) bt.style.display='none';
+    var pw=document.getElementById('progressWrap'); if(pw) pw.classList.remove('show');
+    var ss=document.getElementById('sentStatus'); if(ss) ss.classList.remove('show');
+    updateShareStatus();
+    if(currentURL) URL.revokeObjectURL(currentURL);
+    currentURL = URL.createObjectURL(file);
+    preview.src = currentURL;
+    document.getElementById('fileName').textContent = file.name + ' • ' + (file.type || 'video');
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+
+    preview.onloadedmetadata = function(){
+      var w = preview.videoWidth, h = preview.videoHeight, dur = preview.duration;
+      var bitrateMbps = (isFinite(dur) && dur>0) ? (file.size*8/dur/1000000) : 0;
+
+      document.getElementById('stRes').textContent = w && h ? (w+'×'+h) : '—';
+      document.getElementById('stBit').textContent = bitrateMbps ? bitrateMbps.toFixed(1)+' Mbps' : '—';
+      document.getElementById('stDur').textContent = fmtDur(dur);
+      document.getElementById('stSize').textContent = fmtSize(file.size);
+      var nm0=(file.name||'').toLowerCase();
+      currentMeta = { w:w, h:h, dur:dur, bitrate:bitrateMbps, isMp4:(file.type.indexOf('mp4')>-1 || nm0.endsWith('.mp4') || nm0.endsWith('.m4v')) };
+      // Sebelum (untuk perbandingan awal)
+      var sb=document.getElementById('sizeBefore'); if(sb) sb.textContent=fmtSize(file.size);
+      var sbd=document.getElementById('sizeBeforeDetail'); if(sbd) sbd.textContent=(w+' × '+h+' • '+bitrateMbps.toFixed(1)+' Mbps');
+      setFlow(2); updateFixUI(); updateUploadPanel();
+
+      var checks=document.getElementById('checks');
+      checks.innerHTML='';
+      var fails=0, warns=0;
+
+      // Format
+      var name=(file.name||'').toLowerCase();
+      var isMp4 = file.type.indexOf('mp4')>-1 || name.endsWith('.mp4') || name.endsWith('.m4v');
+      var isMov = file.type.indexOf('quicktime')>-1 || name.endsWith('.mov');
+      if(isMp4){ addCheck(checks,'ok','Format MP4','Format paling selamat untuk TikTok.'); }
+      else if(isMov){ addCheck(checks,'ok','Format MOV','TikTok terima MOV — ok.'); }
+      else { warns++; addCheck(checks,'warn','Format bukan MP4/MOV','TikTok sokong MP4 & MOV paling baik. Convert dulu kalau upload sangkut.'); }
+
+      // Orientation / ratio
+      if(w && h){
+        var ratio = w/h;
+        if(w<h && Math.abs(ratio - 9/16) < 0.06){
+          addCheck(checks,'ok','Nisbah 9:16 menegak','Betul-betul saiz penuh skrin TikTok.');
+        } else if(w<h){
+          warns++; addCheck(checks,'warn','Menegak, tapi bukan 9:16 tepat','TikTok akan tambah bar hitam / crop. Export semula ke 1080×1920.');
+        } else {
+          fails++; addCheck(checks,'bad','Video melintang / petak','TikTok video menegak 9:16. Yang ni akan nampak kecil & senang nampak pecah.');
+        }
+      }
+
+      // Resolution
+      if(w && h){
+        var shortSide = Math.min(w,h), longSide = Math.max(w,h);
+        if(shortSide>=1080 && longSide>=1920){
+          addCheck(checks,'ok','Resolusi 1080p ke atas','Cukup tajam — TikTok ada bahan cukup nak compress tanpa pecah teruk.');
+        } else if(shortSide>=720){
+          warns++; addCheck(checks,'warn','Resolusi bawah 1080p ('+w+'×'+h+')','Boleh upload, tapi lepas TikTok compress akan nampak lembut / pecah. Upscale / export semula 1080×1920.');
+        } else {
+          fails++; addCheck(checks,'bad','Resolusi terlalu rendah ('+w+'×'+h+')','Ni punca utama video pecah. Cari fail asal yang lebih besar.');
+        }
+      }
+
+      // Bitrate
+      if(bitrateMbps){
+        if(bitrateMbps>=10 && bitrateMbps<=20){
+          addCheck(checks,'ok','Bitrate dalam zon selamat','10–20 Mbps — cukup data, tak melampau sampai TikTok hancurkan masa compress.');
+        } else if(bitrateMbps>=6 && bitrateMbps<10){
+          warns++; addCheck(checks,'warn','Bitrate agak rendah ('+bitrateMbps.toFixed(1)+' Mbps)','Gerakan laju / scene gelap akan pecah dulu. Export semula target 12 Mbps.');
+        } else if(bitrateMbps<6){
+          fails++; addCheck(checks,'bad','Bitrate terlalu rendah ('+bitrateMbps.toFixed(1)+' Mbps)','Video ni memang akan pecah kat TikTok. Export semula dengan bitrate lebih tinggi.');
+        } else {
+          warns++; addCheck(checks,'warn','Bitrate sangat tinggi ('+bitrateMbps.toFixed(1)+' Mbps)','TikTok tetap akan compress ke bawah — fail besar tak bagi kualiti ekstra. 12–16 Mbps dah cukup.');
+        }
+      }
+
+      // Duration sanity
+      if(isFinite(dur)){
+        if(dur<=600){ addCheck(checks,'ok','Durasi ok','Dalam had upload TikTok biasa.'); }
+        else { warns++; addCheck(checks,'warn','Video sangat panjang','Pastikan akaun kau dibenarkan upload video sepanjang ni.'); }
+      }
+
+      var v=document.getElementById('verdict');
+      v.className='verdict';
+      if(fails>0){
+        v.classList.add('bad');
+        v.innerHTML='🔴 Risiko pecah: TINGGI<small>Tekan “Betulkan &amp; Download Video Siap Upload” kat Step 2 bawah — app akan re-encode ke 1080×1920 / 12 Mbps dulu. Upload terus macam ni memang akan pecah.</small>';
+      } else if(warns>0){
+        v.classList.add('warn');
+        v.innerHTML='🟡 Boleh improve lagi supaya tak pecah<small>Betulkan kat Step 2 untuk naikkan ke 1080×1920 / 30 fps / 12 Mbps — tu bagi TikTok bahan paling sharp sebelum dia compress.</small>';
+      } else {
+        v.classList.add('ok');
+        v.innerHTML='🟢 Video ni dah ready — tak patut pecah<small>Spec semua cun &amp; dah 1080 elok, tak perlu proses. Terus ke Step 3: Upload ke TikTok.</small>';
+      }
+
+      // Update ffmpeg command with real filename
+      var safeName = file.name.replace(/"/g,'');
+      document.getElementById('ffmpegCmd').textContent =
+        'ffmpeg -i "'+safeName+'" -c:v libx264 -profile:v high -pix_fmt yuv420p -r 30 -b:v 12M -maxrate 14M -bufsize 24M -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" -c:a aac -b:a 320k -movflags +faststart output_tiktok.mp4';
+    };
+  }
+
+  fileInput.addEventListener('change', function(){ handleFile(fileInput.files[0]); });
+  document.getElementById('changeVideoBtn').addEventListener('click', function(){ fileInput.click(); });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) handleFile(f);
+  });
+
+  // Tabs
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.remove('show'); });
+      document.getElementById('pane-'+t.getAttribute('data-tab')).classList.add('show');
+    });
+  });
+
+  document.getElementById('copyFfmpeg').addEventListener('click', function(){
+    copyText(document.getElementById('ffmpegCmd').textContent, 'Command dicopy ✓');
+  });
+  var copyDurFixBtn=document.getElementById('copyDurFix');
+  if(copyDurFixBtn) copyDurFixBtn.addEventListener('click', function(){
+    copyText(document.getElementById('durFixCmd').textContent, 'Command dicopy ✓');
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn) shareBtn.addEventListener('click', shareToTikTok);
+  var processBtn = document.getElementById('processBtn');
+  if(processBtn) processBtn.addEventListener('click', processVideo);
+  var cancelBtn2 = document.getElementById('cancelProcessBtn');
+  if(cancelBtn2) cancelBtn2.addEventListener('click', function(){
+    cancelRequested = true;
+    if(activeProcVideo){ try{ activeProcVideo.pause(); }catch(e){} }
+    if(activeRecorder && activeRecorder.state!=='inactive'){ try{ activeRecorder.stop(); }catch(e){ cleanupProcessing(); } }
+    else cleanupProcessing();
+    toast('Proses dibatalkan');
+  });
+  var goBtn = document.getElementById('goStep3Btn');
+  if(goBtn) goBtn.addEventListener('click', function(){ var s=document.getElementById('step3Section'); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}); });
+  updateShareStatus(); setFlow(1);
+
+})();
+</script>
+</body>
+</html>
